@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIM-SERVIS | Manajemen Servis Kendaraan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">🔧 SIM-SERVIS</div>
+    <p class="side-label">MENU UTAMA</p>
+    <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav" data-page="pelanggan">♙ Data Pelanggan</button>
+    <button class="nav" data-page="kendaraan">🚗 Data Kendaraan</button>
+    <button class="nav" data-page="transaksi">＋ Transaksi Servis</button>
+    <button class="nav" data-page="riwayat">▤ Riwayat Servis</button>
+    <button class="nav" data-page="laporan">▥ Laporan Pendapatan</button>
+    <div class="sidebar-note">Aplikasi demonstrasi<br>Project Algoritma Pemrograman</div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <div><p class="eyebrow">SISTEM MANAJEMEN BENGKEL</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="user">Admin Bengkel</div>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="welcome"><div><h2>Selamat datang di SIM-SERVIS</h2><p>Kelola pelanggan, kendaraan, dan transaksi servis dalam satu tempat.</p></div><span>🔧</span></div>
+      <div class="stats">
+        <article class="stat"><span>Total Pelanggan</span><strong id="stat-pelanggan">0</strong><small>Data tersimpan</small></article>
+        <article class="stat"><span>Total Kendaraan</span><strong id="stat-kendaraan">0</strong><small>Terdaftar</small></article>
+        <article class="stat"><span>Transaksi Servis</span><strong id="stat-transaksi">0</strong><small>Transaksi tercatat</small></article>
+        <article class="stat"><span>Total Pendapatan</span><strong id="stat-pendapatan">Rp0</strong><small>Akumulasi transaksi</small></article>
+      </div>
+      <article class="panel"><h3>Alur penggunaan</h3><p>1. Tambahkan data pelanggan. 2. Daftarkan kendaraan. 3. Buat transaksi servis. 4. Periksa riwayat dan laporan pendapatan.</p></article>
+    </section>
+
+    <section id="pelanggan" class="page hidden">
+      <article class="panel"><h2>Tambah Pelanggan</h2>
+        <form id="form-pelanggan" class="form-grid">
+          <label>Nama pelanggan<input id="nama" required placeholder="Contoh: Budi Santoso"></label>
+          <label>Nomor telepon<input id="telepon" required placeholder="08xxxxxxxxxx"></label>
+          <button class="primary">Simpan Pelanggan</button>
+        </form>
+      </article>
+      <article class="panel"><h2>Daftar Pelanggan</h2><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Telepon</th></tr></thead><tbody id="tabel-pelanggan"></tbody></table></div></article>
+    </section>
+
+    <section id="kendaraan" class="page hidden">
+      <article class="panel"><h2>Tambah Kendaraan</h2>
+        <form id="form-kendaraan" class="form-grid">
+          <label>Pemilik<select id="pemilik" required></select></label>
+          <label>Nomor polisi<input id="nopol" required placeholder="H 1234 AB"></label>
+          <label>Merek kendaraan<input id="merek" required placeholder="Honda"></label>
+          <label>Tipe kendaraan<input id="tipe" required placeholder="Beat / Vario / lainnya"></label>
+          <button class="primary">Simpan Kendaraan</button>
+        </form>
+      </article>
+      <article class="panel"><h2>Daftar Kendaraan</h2><div class="table-wrap"><table><thead><tr><th>Nomor Polisi</th><th>Merek / Tipe</th><th>Pemilik</th></tr></thead><tbody id="tabel-kendaraan"></tbody></table></div></article>
+    </section>
+
+    <section id="transaksi" class="page hidden">
+      <article class="panel"><h2>Transaksi Servis</h2>
+        <form id="form-transaksi" class="form-grid">
+          <label>Kendaraan<select id="kendaraan-pilih" required></select></label>
+          <label>Jenis layanan<select id="layanan"><option value="1">Servis ringan — Rp75.000</option><option value="2">Ganti oli — Rp50.000</option><option value="3">Servis rem — Rp100.000</option><option value="4">Servis lengkap — Rp250.000</option></select></label>
+          <label>Biaya sparepart (Rp)<input id="sparepart" type="number" min="0" value="0"></label>
+          <button class="primary">Hitung & Simpan Transaksi</button>
+        </form>
+        <p class="hint">Perhitungan tarif layanan dilakukan oleh fungsi bahasa C melalui WebAssembly.</p>
+        <div id="hasil" class="result hidden"></div>
+      </article>
+    </section>
+
+    <section id="riwayat" class="page hidden"><article class="panel"><h2>Riwayat Servis</h2><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kendaraan</th><th>Layanan</th><th>Total</th></tr></thead><tbody id="tabel-riwayat"></tbody></table></div></article></section>
+    <section id="laporan" class="page hidden"><article class="panel"><h2>Laporan Pendapatan</h2><div class="report-total" id="laporan-total">Rp0</div><p>Total pendapatan dari seluruh transaksi servis yang tercatat.</p></article></section>
+    <footer>SIM-SERVIS • Project Teori Algoritma Pemrograman</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
